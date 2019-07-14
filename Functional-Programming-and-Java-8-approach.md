@@ -19,82 +19,82 @@ public class WelcomeToProgrammingWorld {
 }
 Now, what if I also need to welcome you in Groovy and Python. A simple code could be as below:
 
-public class WelcomeToProgrammingWorld {
-    public static void main(String[] args) {
-        System.out.println("Welcome to world of Java Programming Language!");
-        System.out.println("Welcome to world of Groovy Programming Language!");
-        System.out.println("Welcome to world of Python Programming Language!");
-    }
-}
+1. public class WelcomeToProgrammingWorld {
+1.     public static void main(String[] args) {
+1.         System.out.println("Welcome to world of Java Programming Language!");
+1.         System.out.println("Welcome to world of Groovy Programming Language!");
+1.         System.out.println("Welcome to world of Python Programming Language!");
+1.     }
+1. }
 It’s not a correct approach. You shall be thinking about writing some generic implementation. You either create some method as below:
 
-public class WelcomeToProgrammingWorld {
-    public static void main(String[] args) {
-        welcomeToALanguage("Java");
-        welcomeToALanguage("Groovy");
-        welcomeToALanguage("Scala");
-    }
-    static void welcomeToALanguage(String language) {
-        System.out.println("Welcome to world of " + language + "Programming Language");
-    }
-}
+1. public class WelcomeToProgrammingWorld {
+1.     public static void main(String[] args) {
+1.         welcomeToALanguage("Java");
+1.         welcomeToALanguage("Groovy");
+1.         welcomeToALanguage("Scala");
+1.     }
+1.     static void welcomeToALanguage(String language) {
+1.         System.out.println("Welcome to world of " + language + "Programming Language");
+1.     }
+1. }
 Though the code looks concise, we could write it as follows:
-public class WelcomeToProgrammingWorld {
-    public static void main(String[] args) {
-        WelcomeToALanguage welcomeToALanguage = new WelcomeToALanguage();
-        welcomeToALanguage.welcome("Java");
-        welcomeToALanguage.welcome("Groovy");
-        welcomeToALanguage.welcome("Scala");
-    }
-}
+* public class WelcomeToProgrammingWorld {
+*     public static void main(String[] args) {
+*         WelcomeToALanguage welcomeToALanguage = new WelcomeToALanguage();
+*         welcomeToALanguage.welcome("Java");
+*         welcomeToALanguage.welcome("Groovy");
+*         welcomeToALanguage.welcome("Scala");
+*     }
+* }
  
-interface Welcome {
-    abstract void welcome(String string);
-}
+* interface Welcome {
+*     abstract void welcome(String string);
+* }
  
-class WelcomeToALanguage implements Welcome {
-    @Override
-    public void welcome(String language) {
-        System.out.println("Welcome to world of " + language + "Programming Language");
-    }
-}
+`* class WelcomeToALanguage implements Welcome {`
+`*     @Override`
+`*     public void welcome(String language) {`
+`*         System.out.println("Welcome to world of " + language + "Programming Language");`
+`*     }`
+`* }`
 Notice that we now have an interface, Welcome which could have multiple implementations for different ways to welcome. We have created a concrete class WelcomeToALanguage implementing the Welcome interface. Still, the output remains same, but the code is more generic and allows more ways of welcoming. 
 
 Here, if you have to welcome something differently, you need to provide another implementation and so on.
 
 Another solution here could be to use Anonymous inner class to avoid creating multiple concrete classes for various implementations.
 
-public class WelcomeToProgrammingWorld {
-    public static void main(String[] args) {
-        Welcome welcomeToALanguage = new Welcome() {
-            @Override
-            public void welcome(String language) {
-                System.out.println("Welcome to world of " + language + "Programming Language");
-            }
-        };
-        welcomeToALanguage.welcome("Java");
-        welcomeToALanguage.welcome("Groovy");
-        welcomeToALanguage.welcome("Scala");
-    }
-}
+`public class WelcomeToProgrammingWorld {`
+    `public static void main(String[] args) {`
+        `Welcome welcomeToALanguage = new Welcome() {`
+            `@Override`
+            `public void welcome(String language) {`
+                `System.out.println("Welcome to world of " + language + "Programming Language");`
+            `}`
+        `};`
+        `welcomeToALanguage.welcome("Java");`
+        `welcomeToALanguage.welcome("Groovy");`
+        `welcomeToALanguage.welcome("Scala");`
+    `}`
+`}`
  
-interface Welcome {
-    abstract void welcome(String string);
-}
+`interface Welcome {`
+    `abstract void welcome(String string);`
+`}`
 So, now we have a robust and generic code which allows declaring and using different implementations with anonymous inner class.
 
 Now, let us understand Lambda expression and its implementation in the above example. 
 
 An implementation for a method says:
 
-public void welcome(String language) {
-      System.out.println("Welcome to world of " + language + "Programming Language");
-}
+`public void welcome(String language) {`
+      `System.out.println("Welcome to world of " + language + "Programming Language");`
+`}`
 will look like below in a lambda expression:
 
-(String language) -> {
-       System.out.println("Welcome to world of " + language + "Programming Language");
-}
+`(String language) -> {`
+       `System.out.println("Welcome to world of " + language + "Programming Language");`
+`}`
 You may want to forget about the assignment to some reference variable for now (and compilation too).
 
 If you notice the difference:-
@@ -106,7 +106,7 @@ Rest of the code remains the same.
 
 Rule 1: If you have only one statement inside the expression, then you don’t need curly braces. Hence, the above code would look like:
 
-(String language) -> System.out.println("Welcome to world of " + language + "Programming Language");
+`(String language) -> System.out.println("Welcome to world of " + language + "Programming Language");`
 It is better than the actual method call. 
 
 As you have only one parameter, you could remove brackets and input parameter type in the input argument which is very brief.
@@ -120,17 +120,17 @@ An interface with a single method is known as a Functional Interface.
 
 Let us now try to modify our code for the problem that we initially solved using interface Welcome.
 
-public class WelcomeToProgrammingWorld {
-    public static void main(String[] args) {
-        Welcome welcomeToALanguage =  language -&gt; System.out.println("Welcome to world of " + language + "Programming Language");
-        welcomeToALanguage.welcome("Java");
-        welcomeToALanguage.welcome("Groovy");
-        welcomeToALanguage.welcome("Scala");
-    }
-}
-interface Welcome {
-    abstract void welcome(String string);
-}
+`public class WelcomeToProgrammingWorld {`
+    `public static void main(String[] args) {`
+        `Welcome welcomeToALanguage =  language -&gt; System.out.println("Welcome to world of " + language + "Programming Language");`
+        `welcomeToALanguage.welcome("Java");`
+        `welcomeToALanguage.welcome("Groovy");`
+        `welcomeToALanguage.welcome("Scala");`
+    `}`
+`}`
+`interface Welcome {`
+    `abstract void welcome(String string);`
+`}`
 You can see that we haven’t declared any anonymous inner class, but declared only a Lambda expression assigned to Welcome’s reference variable, and output is the same, but the code is super crisp.
 
 Several people on the web, hold an opinion that Lambda expression is an Anonymous inner class which is untrue. Anonymous inner class is an utterly different concept. A simple way to prove this is to print the object welcomeToALanguage’s reference when we are using an inner class and when we are using the lambda expression. The output will be for example;
@@ -151,16 +151,16 @@ Before winding up this blog, have a look at some examples of Lambda expression:
 
 A lambda expression with no parameters
 
-() -> System.out.println("Hi!Lambda Expressions is great."); 
+`() -> System.out.println("Hi!Lambda Expressions is great."); `
 A lambda expression with one parameter
 
-(String s) -> System.out.println("Hi!Lambda Expressions is great."+s);
+`(String s) -> System.out.println("Hi!Lambda Expressions is great."+s);`
 Another lambda expression with one parameter
 
-s -> System.out.println("Hi!Lambda Expressions is great."+s);
+`s -> System.out.println("Hi!Lambda Expressions is great."+s);`
 A lambda expression with 2 parameters (Note parantesis is required for 2 or more params)
 
-(s1, s2) -> System.out.println("Hi!Lambda Expressions is great." + s1 + s2);
+`(s1, s2) -> System.out.println("Hi!Lambda Expressions is great." + s1 + s2);`
 Some of its advantages are enlisted below: 
 
 1. Less boilerplate and more concise code.
